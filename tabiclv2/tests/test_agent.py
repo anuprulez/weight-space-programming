@@ -1,3 +1,5 @@
+import io
+import urllib.error
 import json
 import os
 import tempfile
@@ -40,6 +42,22 @@ class SessionTests(unittest.TestCase):
             load_env(path)
             self.assertEqual(os.environ['TEST_AGENT_KEY'], 'process')
             self.assertEqual(os.environ['TEST_AGENT_MODEL'], 'model name')
+
+    def test_http_error_shows_server_detail_and_model_hint(self):
+        error = urllib.error.HTTPError('https://example/api/chat/completions', 400,
+                                       'Bad Request', {}, io.BytesIO(b'{"detail":"Model not found"}'))
+        with patch('agent.urllib.request.urlopen', side_effect=error):
+            with self.assertRaisesRegex(RuntimeError, 'HTTP 400: Model not found.*exact ID'):
+                call_model('https://example/api', 'secret', 'invalid', [])
+
+    def test_http_error_redacts_api_key(self):
+        error = urllib.error.HTTPError('https://example/api/chat/completions', 401,
+                                       'Unauthorized', {}, io.BytesIO(b'{"error":{"message":"Invalid key secret-key"}}'))
+        with patch('agent.urllib.request.urlopen', side_effect=error):
+            with self.assertRaises(RuntimeError) as caught:
+                call_model('https://example/api', 'secret-key', 'model', [])
+        self.assertIn('[REDACTED]', str(caught.exception))
+        self.assertNotIn('secret-key', str(caught.exception))
 
     def test_http_endpoint(self):
         class Handler(BaseHTTPRequestHandler):

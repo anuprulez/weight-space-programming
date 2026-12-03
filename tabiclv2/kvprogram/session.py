@@ -4,10 +4,18 @@ from kvprogram.experiment import evaluate, utility
 
 
 class Session:
-    def __init__(self, model, validation, task, summary, baseline_metrics):
+    def __init__(self, model, validation, task, summary, baseline_metrics, error_feedback=False):
         self.model, self.validation, self.task = model, validation, task
         self.original = model.model_kv_cache_
         self.summary, self.baseline_metrics = summary, baseline_metrics
+        self.error_feedback = error_feedback
+        self.baseline_errors = None
+        self.baseline_predictions = None
+        if error_feedback:
+            if task != 'classification':
+                raise ValueError('Error feedback is classification only')
+            from kvprogram.classification import validation_feedback
+            _, self.baseline_errors, self.baseline_predictions = validation_feedback(model, validation, self.original)
         self.checks = []
         self.submitted = False
         self.selected = None
@@ -24,9 +32,11 @@ class Session:
         if name not in fields or set(request) != fields[name]:
             raise ValueError('Action or fields invalid; follow the action schema')
         if name == 'inspect':
-            return {'cache_summary': self.summary, 'baseline_validation': self.baseline_metrics}
+            return {'cache_summary': self.summary, 'baseline_validation': self.baseline_metrics,
+                    **({'baseline_errors': self.baseline_errors} if self.error_feedback else {})}
         if name == 'status':
-            return {'checks': self.checks, 'baseline_validation': self.baseline_metrics}
+            return {'checks': self.checks, 'baseline_validation': self.baseline_metrics,
+                    **({'baseline_errors': self.baseline_errors} if self.error_feedback else {})}
         if name == 'check':
             for k in ('hypothesis', 'expected_effect'):
                 if not isinstance(request[k], str) or not request[k].strip():
@@ -34,11 +44,18 @@ class Session:
             if not isinstance(request['spec'], dict):
                 raise ValueError('spec must be an object')
             edited = edit(self.original, request['spec'])
-            metrics = evaluate(self.model, self.validation, self.task, edited)
+            errors = None
+            if self.error_feedback:
+                from kvprogram.classification import validation_feedback
+                metrics, errors, _ = validation_feedback(self.model, self.validation, edited, self.baseline_predictions)
+            else:
+                metrics = evaluate(self.model, self.validation, self.task, edited)
             result = {'candidate_id': len(self.checks) + 1, 'spec': request['spec'],
                       'hypothesis': request['hypothesis'], 'expected_effect': request['expected_effect'],
                       'validation': metrics,
                       'delta_from_baseline': {k: metrics[k] - self.baseline_metrics[k] for k in metrics}}
+            if errors is not None:
+                result['validation_errors'] = errors
             self.checks.append(result)
             return result
         candidate_id = request['candidate_id']

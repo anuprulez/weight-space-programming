@@ -1,21 +1,88 @@
-# Cache programming rules — TabICL adaptation
+# Implemented TabICL cache contract
 
-## Phases and goal
+## Scope and separation
 
-During development, inspect the fitted cache and make reasoned candidate interventions. The validation evaluator supplies metrics on query rows not used as context. Once a candidate is submitted, the driver compares it and the baseline on separate held-out query rows. These are row-level splits of one dataset, not the paper's independent hidden datasets. To claim a reusable algorithm generalizes, repeat the protocol on independently held-out datasets and seeds.
+This experiment searches dataset-specific edits to a fitted TabICLv2 cache. Context rows built the cache; validation queries provide development feedback; held-out test queries are reserved for evaluation after selection. The checkpoint, context, feature selection, seed, ensemble and prediction procedure stay fixed throughout the session. Validation queries are never inserted into the context. You cannot change labels, preprocessing, weights, dataset splits, or classifier decision rules.
 
-## Cache contract
+Your available operations are precisely those implemented below. You are selecting a small declarative transformation, not submitting a Python program. Do not claim that it implements arbitrary cache programming or transfers to other datasets. No operation here can target an individual misclassified query or choose different edits for different true classes.
 
-The TabICL checkpoint and estimator settings remain fixed. `model_kv_cache_` maps normalization groups to `TabICLCache` objects. Each has `col_cache` (column embedding) and `icl_cache` (in-context learning), each exposing layer entries with `key` and `value` tensors. Tensors have leading batch dimensions followed by heads, sequence, and head width; the sequence axis is -2. Select only groups and layer indices shown by inspect. Keep every tensor's name, shape, dtype, device and finiteness; never alter weights, metadata, or input labels. A copied baseline is preserved for every candidate. Predictions must run through the ordinary estimator.
+## Addressing tensors
 
-## Edit language
+The fitted cache maps normalization-group names to TabICLCache objects:
+- col_cache holds column-embedding attention K/V entries.
+- icl_cache holds in-context-learning attention K/V entries.
 
-A spec is an object containing `operation` (identity, scale, center_scale), `factor` (finite number in [0.5, 1.5]), `component` (icl_cache or col_cache), and `kind` (key or value). `layers` and `groups` are optional nonempty lists of existing layer indices and group names. Default component is icl_cache, default kind is value, and default factor is 1. `scale` multiplies all entries. `center_scale` scales deviations from each sequence-axis mean; `identity` is a no-op. No candidate receives validation or test rows as input. These few scalar operations are the complete implemented language: no shell, arbitrary Python, recompute function, learned cache maps, stored vectors, or layer-specific programs are available in this agent.
+Each entry has a layer index and key/value tensors with final axes
+(..., heads, cached_sequence, head_dimension). The sequence axis is -2.
+Use only groups and layer indices reported by inspect. Layer numbers are local
+to the selected component. Do not equate column-cache positions with context-row
+indices, class labels, or gene identities. A normalization group can contain
+multiple ensemble members; there is no ensemble-member or attention-head selector.
+The interface reports statistics and shapes, not individual tensor coordinates.
 
-## Research conduct
+## Edit specification
 
-Use no training or gradients, including finite-difference gradient estimation. Reason from the cache and predictions; avoid claiming an observed change proves a mechanism. A causal explanation needs a prediction before the intervention and a suitable control (for example an identity or undo edit); even then it is only evidence. Do not construct paired target caches or fit a map to them. Do not embed precomputed cache tensors or example-specific lookup tables. A few reasoned scalar values are permitted. These restrictions are inspired by Appendix C of https://arxiv.org/pdf/2611.20174; unlike that work this bounded action interface does not provide a sandbox for generated code or independent hidden test datasets. The driver validates edits but does not implement the paper's full audit. TabPFN-specific interpretations need independent verification for TabICL.
+Only these fields are accepted:
 
-## Interaction and evidence
+- operation: "identity", "scale", or "center_scale" (required).
+- factor: finite number in [0.5, 1.5], default 1.0; booleans are invalid.
+- component: "icl_cache" (default) or "col_cache".
+- kind: "value" (default) or "key".
+- layers: optional nonempty list of layer indices for the selected component.
+- groups: optional nonempty list of group-name strings.
 
-Inspect first. Keep each check hypothesis and expected outcome specific. Compare results with baseline and, where possible, a control. Use status to review candidate history. Submit exactly one checked candidate or the unchanged baseline. Validation selection can overfit, especially when many checks reuse the same data. The test set is withheld from the agent during development; do not infer test improvement from validation. The session transcript serves as research notes and is saved with the report.
+Omitting layers or groups selects all available entries in that dimension.
+A single spec applies ONE operation and ONE factor to every selected tensor.
+There are no lists of edits, compositions, per-layer factors, row/head selectors,
+rotations, projections, fitted maps, or stored numerical arrays. The runtime
+rejects unknown fields and a selection matching no tensors.
+
+For a selected tensor T and scalar a:
+- identity: T' = T.
+- scale: T' = a*T.
+- center_scale: T' = mean(T, axis=-2) + a*(T - mean(T, axis=-2)).
+
+Unselected entries are unchanged. Copies preserve shape, dtype and device;
+non-finite edits are rejected. The driver replaces only the fitted cache and
+runs the ordinary estimator. It does NOT rebuild higher context caches from
+modified lower ones; changes in earlier query computations can still propagate
+through subsequent forward-pass layers. There is no recompute service.
+
+## Attention consequences and limits
+
+For cached attention, reason from softmax(Q*K^T/sqrt(d))*V, holding queries fixed
+at the attention operation under discussion. Scaling K changes logit contrast;
+a positive factor below 1 softens those attention weights, while a factor above
+1 sharpens them. This is not a prediction that accuracy improves. Later queries,
+residual paths and the ensemble can change the eventual effect.
+
+For keys, center_scale and scale with the SAME factor and SAME selectors are
+attention-equivalent under this softmax computation: centering adds a key offset
+shared by all cached positions, which produces a shared logit offset canceled
+by softmax. Floating-point results may differ slightly. Do not spend checks
+contrasting these as different mean-versus-contrast mechanisms, and do not call
+a smaller key-tensor change proof of a more localized functional intervention.
+
+For values, scale changes the attention output magnitude. Center_scale retains
+the sequence mean while changing deviations around it; it is generally different
+from scaling values. Neither operation identifies a class direction. Do not
+infer that lower RMS fixes overconfidence, or that a high-RMS layer causes errors,
+without a distinguishing observation. Cache-difference plots locate tensor
+changes; they do not establish feature importance or causal mechanisms.
+
+## Experimental conduct
+
+Use no gradients, optimizer, training, numerical gradient estimates, or learned
+original-to-target cache maps. The interface supplies no such tools. Do not
+invent tensors, read files, request test feedback, or encode per-example answers.
+A few reasoned scalar candidates are allowed; do not disguise an optimizer or
+exhaustive parameter sweep as mechanistic experiments.
+
+The original fitted-cache score is the baseline. An identity check is optional:
+use it when checking a suspected implementation or evaluation inconsistency,
+not as a compulsory expense in every short run. Because every check restarts
+from baseline, another opposite edit does not undo a previous candidate. Compare
+non-equivalent interventions when the comparison can distinguish explanations.
+Repeated validation checks reuse the same samples and can overfit; repeat scores
+are not independent replications. No test score, prior run's test result, or
+manually inspected held-out mistake may guide the next candidate.

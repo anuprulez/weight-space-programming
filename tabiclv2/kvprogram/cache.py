@@ -78,3 +78,22 @@ def edit(caches, spec):
     if not count:
         raise ValueError('Edit selected no cache tensors')
     return result
+
+
+def changes(original, selected):
+    """Measure actual tensor changes without saving the fitted cache itself."""
+    before = {(n, c, l, k): t for n, c, l, k, _, t in entries(original)}
+    rows = []
+    for name, component, layer, kind, _, after in entries(selected):
+        old = before[(name, component, layer, kind)].detach().float()
+        new = after.detach().float()
+        delta = new - old
+        old_norm = old.norm().item()
+        delta_norm = delta.norm().item()
+        rows.append({'group': name, 'component': component, 'layer': layer, 'kind': kind,
+                     'shape': list(old.shape), 'elements': old.numel(),
+                     'changed_elements': int((delta != 0).sum().item()),
+                     'delta_l2': delta_norm, 'original_l2': old_norm,
+                     'relative_l2': delta_norm / old_norm if old_norm else (0.0 if not delta_norm else None),
+                     'max_abs_change': delta.abs().max().item()})
+    return rows
