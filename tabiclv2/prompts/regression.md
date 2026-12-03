@@ -1,0 +1,3 @@
+# Task: improve regression
+
+Use a frozen TabICL regressor fitted on context rows. Minimize validation RMSE from ordinary `predict` on held-out validation queries. The evaluator also reports MAE and R², but RMSE determines eligibility for submission. Explain the predicted effect on the selected cache component and its expected relation to prediction errors; do not assume that reducing cache magnitude reduces RMSE. The final report compares the chosen cache and baseline on separate test queries. A single validation improvement need not generalize to other datasets or even this dataset's held-out queries.

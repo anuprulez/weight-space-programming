@@ -1,0 +1,555 @@
+{
+  "task": "regression",
+  "dataset": "sklearn diabetes",
+  "target": null,
+  "seed": 42,
+  "sizes": {
+    "train": 264,
+    "validation": 89,
+    "test": 89
+  },
+  "estimators": 1,
+  "tabicl_version": "2.2.0",
+  "checkpoint": {
+    "path": "/tmp/tabicl-hf/hub/models--jingang--TabICL/snapshots/4dcd344ece2c00be9e831fdd35bed57b5ad83e19/tabicl-regressor-v2-20260212.ckpt",
+    "sha256": "0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a"
+  },
+  "cache_summary": [
+    {
+      "group": "none",
+      "component": "col_cache",
+      "layer": 0,
+      "kind": "key",
+      "shape": [
+        1,
+        14,
+        8,
+        128,
+        16
+      ],
+      "mean": -0.0024181774351745844,
+      "std": 0.4079715609550476,
+      "rms": 0.40797874331474304
+    },
+    {
+      "group": "none",
+      "component": "col_cache",
+      "layer": 0,
+      "kind": "value",
+      "shape": [
+        1,
+        14,
+        8,
+        128,
+        16
+      ],
+      "mean": 0.0003834346716757864,
+      "std": 0.3329227864742279,
+      "rms": 0.332923024892807
+    },
+    {
+      "group": "none",
+      "component": "col_cache",
+      "layer": 1,
+      "kind": "key",
+      "shape": [
+        1,
+        14,
+        8,
+        128,
+        16
+      ],
+      "mean": -0.009184489026665688,
+      "std": 0.722457230091095,
+      "rms": 0.7225155830383301
+    },
+    {
+      "group": "none",
+      "component": "col_cache",
+      "layer": 1,
+      "kind": "value",
+      "shape": [
+        1,
+        14,
+        8,
+        128,
+        16
+      ],
+      "mean": 0.014093817211687565,
+      "std": 0.5382129549980164,
+      "rms": 0.538397490978241
+    },
+    {
+      "group": "none",
+      "component": "col_cache",
+      "layer": 2,
+      "kind": "key",
+      "shape": [
+        1,
+        14,
+        8,
+        128,
+        16
+      ],
+      "mean": 0.008112416602671146,
+      "std": 0.43037477135658264,
+      "rms": 0.4304512143135071
+    },
+    {
+      "group": "none",
+      "component": "col_cache",
+      "layer": 2,
+      "kind": "value",
+      "shape": [
+        1,
+        14,
+        8,
+        128,
+        16
+      ],
+      "mean": 0.0072223348543047905,
+      "std": 0.6367366909980774,
+      "rms": 0.6367776393890381
+    },
+    {
+      "group": "none",
+      "component": "icl_cache",
+      "layer": 0,
+      "kind": "key",
+      "shape": [
+        1,
+        8,
+        264,
+        64
+      ],
+      "mean": -0.0034195357002317905,
+      "std": 0.4497859477996826,
+      "rms": 0.44979891180992126
+    },
+    {
+      "group": "none",
+      "component": "icl_cache",
+      "layer": 0,
+      "kind": "value",
+      "shape": [
+        1,
+        8,
+        264,
+        64
+      ],
+      "mean": 0.02787228487432003,
+      "std": 0.42743125557899475,
+      "rms": 0.42833906412124634
+    },
+    {
+      "group": "none",
+      "component": "icl_cache",
+      "layer": 1,
+      "kind": "key",
+      "shape": [
+        1,
+        8,
+        264,
+        64
+      ],
+      "mean": -0.0007901310455054045,
+      "std": 0.2770984470844269,
+      "rms": 0.2770995795726776
+    },
+    {
+      "group": "none",
+      "component": "icl_cache",
+      "layer": 1,
+      "kind": "value",
+      "shape": [
+        1,
+        8,
+        264,
+        64
+      ],
+      "mean": 0.007548472378402948,
+      "std": 0.295955091714859,
+      "rms": 0.29605135321617126
+    },
+    {
+      "group": "none",
+      "component": "icl_cache",
+      "layer": 2,
+      "kind": "key",
+      "shape": [
+        1,
+        8,
+        264,
+        64
+      ],
+      "mean": 0.0036563698668032885,
+      "std": 0.24539293348789215,
+      "rms": 0.2454201877117157
+    },
+    {
+      "group": "none",
+      "component": "icl_cache",
+      "layer": 2,
+      "kind": "value",
+      "shape": [
+        1,
+        8,
+        264,
+        64
+      ],
+      "mean": -0.0013998630456626415,
+      "std": 0.2805313169956207,
+      "rms": 0.2805348336696625
+    },
+    {
+      "group": "none",
+      "component": "icl_cache",
+      "layer": 3,
+      "kind": "key",
+      "shape": [
+        1,
+        8,
+        264,
+        64
+      ],
+      "mean": -0.00202749646268785,
+      "std": 0.25627005100250244,
+      "rms": 0.2562780976295471
+    },
+    {
+      "group": "none",
+      "component": "icl_cache",
+      "layer": 3,
+      "kind": "value",
+      "shape": [
+        1,
+        8,
+        264,
+        64
+      ],
+      "mean": 0.004985614214092493,
+      "std": 0.28141725063323975,
+      "rms": 0.2814614176750183
+    },
+    {
+      "group": "none",
+      "component": "icl_cache",
+      "layer": 4,
+      "kind": "key",
+      "shape": [
+        1,
+        8,
+        264,
+        64
+      ],
+      "mean": -0.0015030154027044773,
+      "std": 0.24265238642692566,
+      "rms": 0.24265705049037933
+    },
+    {
+      "group": "none",
+      "component": "icl_cache",
+      "layer": 4,
+      "kind": "value",
+      "shape": [
+        1,
+        8,
+        264,
+        64
+      ],
+      "mean": 0.010731921531260014,
+      "std": 0.267911821603775,
+      "rms": 0.2681266665458679
+    },
+    {
+      "group": "none",
+      "component": "icl_cache",
+      "layer": 5,
+      "kind": "key",
+      "shape": [
+        1,
+        8,
+        264,
+        64
+      ],
+      "mean": 0.010040231980383396,
+      "std": 0.34182533621788025,
+      "rms": 0.3419727683067322
+    },
+    {
+      "group": "none",
+      "component": "icl_cache",
+      "layer": 5,
+      "kind": "value",
+      "shape": [
+        1,
+        8,
+        264,
+        64
+      ],
+      "mean": -0.0006136571173556149,
+      "std": 0.32462745904922485,
+      "rms": 0.3246280550956726
+    },
+    {
+      "group": "none",
+      "component": "icl_cache",
+      "layer": 6,
+      "kind": "key",
+      "shape": [
+        1,
+        8,
+        264,
+        64
+      ],
+      "mean": 0.0024226417299360037,
+      "std": 0.2725236415863037,
+      "rms": 0.27253440022468567
+    },
+    {
+      "group": "none",
+      "component": "icl_cache",
+      "layer": 6,
+      "kind": "value",
+      "shape": [
+        1,
+        8,
+        264,
+        64
+      ],
+      "mean": -0.007528876420110464,
+      "std": 0.32276859879493713,
+      "rms": 0.3228563964366913
+    },
+    {
+      "group": "none",
+      "component": "icl_cache",
+      "layer": 7,
+      "kind": "key",
+      "shape": [
+        1,
+        8,
+        264,
+        64
+      ],
+      "mean": 0.008145526982843876,
+      "std": 0.38936933875083923,
+      "rms": 0.38945454359054565
+    },
+    {
+      "group": "none",
+      "component": "icl_cache",
+      "layer": 7,
+      "kind": "value",
+      "shape": [
+        1,
+        8,
+        264,
+        64
+      ],
+      "mean": -0.007565763778984547,
+      "std": 0.4355124533176422,
+      "rms": 0.4355781674385071
+    },
+    {
+      "group": "none",
+      "component": "icl_cache",
+      "layer": 8,
+      "kind": "key",
+      "shape": [
+        1,
+        8,
+        264,
+        64
+      ],
+      "mean": 0.008453620597720146,
+      "std": 0.368742436170578,
+      "rms": 0.3688393235206604
+    },
+    {
+      "group": "none",
+      "component": "icl_cache",
+      "layer": 8,
+      "kind": "value",
+      "shape": [
+        1,
+        8,
+        264,
+        64
+      ],
+      "mean": -0.009662000462412834,
+      "std": 0.41168057918548584,
+      "rms": 0.411793977022171
+    },
+    {
+      "group": "none",
+      "component": "icl_cache",
+      "layer": 9,
+      "kind": "key",
+      "shape": [
+        1,
+        8,
+        264,
+        64
+      ],
+      "mean": 0.038958657532930374,
+      "std": 0.44598904252052307,
+      "rms": 0.44768738746643066
+    },
+    {
+      "group": "none",
+      "component": "icl_cache",
+      "layer": 9,
+      "kind": "value",
+      "shape": [
+        1,
+        8,
+        264,
+        64
+      ],
+      "mean": 0.006541292183101177,
+      "std": 0.4093426764011383,
+      "rms": 0.4093949496746063
+    },
+    {
+      "group": "none",
+      "component": "icl_cache",
+      "layer": 10,
+      "kind": "key",
+      "shape": [
+        1,
+        8,
+        264,
+        64
+      ],
+      "mean": 0.002425411017611623,
+      "std": 0.4796925485134125,
+      "rms": 0.47969868779182434
+    },
+    {
+      "group": "none",
+      "component": "icl_cache",
+      "layer": 10,
+      "kind": "value",
+      "shape": [
+        1,
+        8,
+        264,
+        64
+      ],
+      "mean": 0.013741468079388142,
+      "std": 0.4598716199398041,
+      "rms": 0.46007686853408813
+    },
+    {
+      "group": "none",
+      "component": "icl_cache",
+      "layer": 11,
+      "kind": "key",
+      "shape": [
+        1,
+        8,
+        264,
+        64
+      ],
+      "mean": -0.016583770513534546,
+      "std": 0.558313250541687,
+      "rms": 0.5585594773292542
+    },
+    {
+      "group": "none",
+      "component": "icl_cache",
+      "layer": 11,
+      "kind": "value",
+      "shape": [
+        1,
+        8,
+        264,
+        64
+      ],
+      "mean": -0.009702016599476337,
+      "std": 0.5161886215209961,
+      "rms": 0.5162798166275024
+    }
+  ],
+  "baseline_validation": {
+    "rmse": 50.79678245411259,
+    "mae": 41.899000017830495,
+    "r2": 0.5290385626103634
+  },
+  "trials": [
+    {
+      "spec": {
+        "operation": "center_scale",
+        "factor": 0.8,
+        "component": "icl_cache",
+        "kind": "value"
+      },
+      "validation": {
+        "rmse": 49.98377041071952,
+        "mae": 41.18316170338834,
+        "r2": 0.543993570800124
+      }
+    },
+    {
+      "spec": {
+        "operation": "center_scale",
+        "factor": 0.9,
+        "component": "icl_cache",
+        "kind": "value"
+      },
+      "validation": {
+        "rmse": 50.34759946628643,
+        "mae": 41.299166561512465,
+        "r2": 0.5373309198629289
+      }
+    },
+    {
+      "spec": {
+        "operation": "center_scale",
+        "factor": 1.1,
+        "component": "icl_cache",
+        "kind": "value"
+      },
+      "validation": {
+        "rmse": 51.36975081097067,
+        "mae": 42.54335184847371,
+        "r2": 0.5183541110421599
+      }
+    },
+    {
+      "spec": {
+        "operation": "center_scale",
+        "factor": 1.2,
+        "component": "icl_cache",
+        "kind": "value"
+      },
+      "validation": {
+        "rmse": 52.18437978222256,
+        "mae": 43.30472616131386,
+        "r2": 0.502956965403109
+      }
+    }
+  ],
+  "selected_spec": {
+    "operation": "center_scale",
+    "factor": 0.8,
+    "component": "icl_cache",
+    "kind": "value"
+  },
+  "baseline_test": {
+    "rmse": 50.876388860363754,
+    "mae": 39.984531616896724,
+    "r2": 0.5114509613289846
+  },
+  "selected_test": {
+    "rmse": 50.95702849628257,
+    "mae": 40.500107411588175,
+    "r2": 0.5099010227674272
+  },
+  "test_delta": {
+    "rmse": 0.08063963591881418,
+    "mae": 0.5155757946914505,
+    "r2": -0.0015499385615573846
+  }
+}

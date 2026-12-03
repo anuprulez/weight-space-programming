@@ -1,0 +1,3 @@
+# Task: improve classification
+
+Use a frozen TabICL classifier fitted on context rows. Maximize validation accuracy from ordinary `predict` on held-out validation queries. Accuracy is the primary selection criterion; a candidate must strictly exceed the unedited baseline to be eligible for submission. Explain which cache group, component, layer and K/V side your hypothesis concerns and why. A tie is not an improvement. The final report compares the chosen cache with the baseline on separate test queries. These checks cover one dataset and do not establish robustness to other class balances, datasets or seeds.
